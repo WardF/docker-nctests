@@ -339,15 +339,15 @@ if [ "${H5PACKAGE}" = "TRUE" ]; then
     echo ""
     sleep 3
     if [ "${USE_CC}" = "mpicc" ]; then
-        ${SUDOCMD} apt update && ${SUDOCMD} apt install -y libhdf5-mpich-dev
-        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5.so /usr/lib/libhdf5.so
-        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_hl.so /usr/lib/libhdf5_hl.so
-        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_fortran.so /usr/lib/libhdf5_fortran.so
-        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5hl_fortran.so /usr/lib/libhdf5hl_fortran.so
-        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_cpp.so /usr/lib/libhdf5_cpp.so
-        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5.a /usr/lib/libhdf5.a
-        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_cpp.a /usr/lib/libhdf5_cpp.a
-        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_fortran.a /usr/lib/libhdf5_fortran.a
+        ${SUDOCMD} apt update && ${SUDOCMD} apt install -y libhdf5-mpi-dev
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/openmpi/libhdf5.so /usr/lib/libhdf5.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/openmpi/libhdf5_hl.so /usr/lib/libhdf5_hl.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/openmpi/libhdf5_fortran.so /usr/lib/libhdf5_fortran.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/openmpi/libhdf5hl_fortran.so /usr/lib/libhdf5hl_fortran.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/openmpi/libhdf5_cpp.so /usr/lib/libhdf5_cpp.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/openmpi/libhdf5.a /usr/lib/libhdf5.a
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/openmpi/libhdf5_cpp.a /usr/lib/libhdf5_cpp.a
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/openmpi/libhdf5_fortran.a /usr/lib/libhdf5_fortran.a
         ${SUDOCMD} ldconfig
     else
         ${SUDOCMD} apt update && ${SUDOCMD} apt install -y libhdf5-dev
