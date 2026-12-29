@@ -5,8 +5,8 @@
 
 NCCOMP=""
 NUMPROC=""
-PNETCDFVER=""
 TARGDIR=""
+PNETCDFVER="1.15.1"
 
 dohelp() {
     echo -e ""
