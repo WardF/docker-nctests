@@ -334,17 +334,29 @@ if [ "${H5PACKAGE}" = "TRUE" ]; then
     echo "Installing HDF5 from package manager"
     echo ""
     sleep 3
-    ${SUDOCMD} apt update && ${SUDOCMD} apt install -y libhdf5-dev
-    ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5.so /usr/lib/libhdf5.so
-    ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_hl.so /usr/lib/libhdf5_hl.so
-    ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_fortran.so /usr/lib/libhdf5_fortran.so
-    ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5hl_fortran.so /usr/lib/libhdf5hl_fortran.so
-    ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_cpp.so /usr/lib/libhdf5_cpp.so
-    ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5.a /usr/lib/libhdf5.a
-    ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_cpp.a /usr/lib/libhdf5_cpp.a
-    ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_fortran.a /usr/lib/libhdf5_fortran.a
-    ${SUDOCMD} ldconfig
-
+    if [ "USE_CC" = "mpicc" ]; then
+        ${SUDOCMD} apt update && ${SUDOCMD} apt install -y libhdf5-mpich-dev
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5.so /usr/lib/libhdf5.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_hl.so /usr/lib/libhdf5_hl.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_fortran.so /usr/lib/libhdf5_fortran.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5hl_fortran.so /usr/lib/libhdf5hl_fortran.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_cpp.so /usr/lib/libhdf5_cpp.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5.a /usr/lib/libhdf5.a
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_cpp.a /usr/lib/libhdf5_cpp.a
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_fortran.a /usr/lib/libhdf5_fortran.a
+        ${SUDOCMD} ldconfig
+    else
+        ${SUDOCMD} apt update && ${SUDOCMD} apt install -y libhdf5-dev
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5.so /usr/lib/libhdf5.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_hl.so /usr/lib/libhdf5_hl.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_fortran.so /usr/lib/libhdf5_fortran.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5hl_fortran.so /usr/lib/libhdf5hl_fortran.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_cpp.so /usr/lib/libhdf5_cpp.so
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5.a /usr/lib/libhdf5.a
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_cpp.a /usr/lib/libhdf5_cpp.a
+        ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/serial/libhdf5_fortran.a /usr/lib/libhdf5_fortran.a
+        ${SUDOCMD} ldconfig
+    fi
     # PNetCDF Only install (-z)
     ${SUDOCMD} /home/tester/install_pnetcdf.sh -c "${USE_CC}" -j "${TESTPROC}" -t "${TARGDIR}"
 
