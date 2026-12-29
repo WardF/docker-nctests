@@ -104,7 +104,11 @@ fi
 
 if [ "$H5PACKAGE" = "TRUE" ]; then
     echo "Using HDF5 version:"
-    apt search libhdf5-dev
+    if [ "${USE_CC}" = "mpicc" ]; then
+        apt search libhdf5-mpich-dev
+    else
+        apt search libhdf5-dev
+    fi
 else    
     echo "Using HDF5 version: ${H5VER}"
 fi
@@ -334,7 +338,7 @@ if [ "${H5PACKAGE}" = "TRUE" ]; then
     echo "Installing HDF5 from package manager"
     echo ""
     sleep 3
-    if [ "USE_CC" = "mpicc" ]; then
+    if [ "${USE_CC}" = "mpicc" ]; then
         ${SUDOCMD} apt update && ${SUDOCMD} apt install -y libhdf5-mpich-dev
         ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5.so /usr/lib/libhdf5.so
         ${SUDOCMD} ln -s /usr/lib/$(uname -m)-linux-gnu/hdf5/mpich/libhdf5_hl.so /usr/lib/libhdf5_hl.so
