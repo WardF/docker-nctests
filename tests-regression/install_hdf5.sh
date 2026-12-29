@@ -87,7 +87,7 @@ dohelp() {
     echo -e "\t-d | --h5ver:\t\tVersion of HDF5 to install." 
     echo -e "\t-h | --help:\t\tShow this help."
     echo -e "\t-j | --cpus:\t\tNumber of processors to use (default: $(nproc))"
-    echo -e "\t-p | --pncver:\t\tVersion of pnetcdf to install (mpicc only)(default: 1.12.3)"
+    echo -e "\t-p | --pncver:\t\tVersion of pnetcdf to install (mpicc only)(default: 1.15.1)"
     echo -e "\t-t | --targdir:\t\tTarget directory to install to (default ${TARGDIR})"
     echo -e "\t-v | --disable-ros3:\tDisable ROS3 VFD"
     echo -e "\t-z | --pnc-only:\tInstall PNetCDF Only, skip hdf5"

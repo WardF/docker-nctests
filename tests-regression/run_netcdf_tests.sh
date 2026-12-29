@@ -346,7 +346,7 @@ if [ "${H5PACKAGE}" = "TRUE" ]; then
     ${SUDOCMD} ldconfig
 
     # PNetCDF Only install (-z)
-    ${SUDOCMD} /home/tester/install_hdf5.sh -z -c "${USE_CC}" -d "${H5VER}" -j "${TESTPROC}" -t "${TARGDIR}" "${TMPROS3OPT}"
+    ${SUDOCMD} /home/tester/install_pnetcdf.sh -c "${USE_CC}" -j "${TESTPROC}" -t "${TARGDIR}"
 
 else 
     if [ ! -d "${TARGDIR}" ]; then

@@ -198,6 +198,7 @@ COPY env_deactivate.sh ${HOME}/
 COPY install_mpich.sh ${HOME}/
 COPY install_intelone.sh ${HOME}/
 COPY install_hdf5.sh ${HOME}/
+COPY install_pnetcdf.sh ${HOME}/
 COPY README.md ${HOME}/
 COPY Dockerfile.nctests ${HOME}/
 
@@ -213,6 +214,7 @@ RUN dos2unix ${HOME}/env_activate.sh
 RUN dos2unix ${HOME}/env_deactivate.sh
 RUN dos2unix ${HOME}/install_mpich.sh
 RUN dos2unix ${HOME}/install_hdf5.sh
+RUN dos2unix ${HOME}/install_pnetcdf.sh 
 RUN dos2unix ${HOME}/install_intelone.sh
 
 RUN chmod 755 ${HOME}/run_tests.sh
@@ -221,6 +223,7 @@ RUN chmod 755 ${HOME}/env_activate.sh
 RUN chmod 755 ${HOME}/env_deactivate.sh
 RUN chmod 755 ${HOME}/install_mpich.sh
 RUN chmod 755 ${HOME}/install_hdf5.sh
+RUN chmod 755 ${HOME}/install_pnetcdf.sh
 RUN chmod 755 ${HOME}/install_intelone.sh
 
 
